@@ -160,7 +160,7 @@ speecheval run inspect <run-id>
 | Pitch/prosody | Estimated | CPU autocorrelation F0 proxy; does not measure emotion or naturalness |
 | Speech rate | Real | Text-per-duration rates |
 | Text normalization | Real baseline | English, Urdu, Arabic, Spanish, Mandarin-safe normalization hooks |
-| WER/CER | Mock/manual | Deterministic transcript adapter, visibly labeled until optional ASR is configured |
+| WER/CER | Mock/manual or unavailable | Deterministic transcript adapter when explicitly supplied; `UNAVAILABLE` when no ASR/transcript is configured |
 | Speaker similarity | Unavailable | Requires optional embedding adapter and reference-audio policy |
 
 ## CPU metric animation reference
@@ -173,6 +173,14 @@ python scripts/generate_speecheval_animation.py
 ```
 
 The output is `docs/animation/speecheval_metric_sequence.json` plus the dependency-free `apps/web/public/animation/speecheval-metric-reel.html`. It preserves mock/manual WER/CER, estimated pitch/loudness fallbacks, and performance telemetry as labeled evidence rather than inventing a single quality score.
+
+For a real local speech-output capture, run:
+
+```bash
+python scripts/generate_real_runtime_video.py
+```
+
+This uses the installed Windows `System.Speech.Synthesis.SpeechSynthesizer` voice, stores the generated WAV files, and feeds them into the actual SQL-backed executor. The MP4, poster, metrics CSV, run manifest, summary, and reproducibility record are written to `docs/animation/runtime-evidence/`. It is an installed OS voice rather than a repository-trained neural checkpoint; WER/CER stay unavailable without ASR. See `docs/animation/REAL_RUNTIME.md`.
 
 ## Reproducibility
 

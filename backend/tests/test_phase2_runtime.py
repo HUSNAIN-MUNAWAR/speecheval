@@ -10,6 +10,8 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.artifacts.storage import ArtifactPathError, LocalArtifactStorage
 from app.comparison.integrity import IntegrityStatus, assess_integrity
 from app.execution.runtime import create_evaluation_job
+from app.metrics.base import EvaluationContext, EvaluationItem, MetricStatus
+from app.metrics.registry import registry
 from app.models.entities import (
     Artifact,
     Dataset,
@@ -89,3 +91,14 @@ def test_artifact_storage_blocks_path_traversal(tmp_path:Path):
     try:storage.resolve('../outside.wav')
     except ArtifactPathError:pass
     else:raise AssertionError('unsafe artifact path was accepted')
+
+
+def test_wer_does_not_self_score_without_transcript() -> None:
+    plugin = registry.get("wer")
+    assert plugin is not None
+    result = plugin.evaluate(
+        EvaluationItem("sample", "A reference sentence.", "en", None, None, {}),
+        EvaluationContext("local-cpu-lightweight", "unused"),
+    )[0]
+    assert result.status == MetricStatus.UNAVAILABLE
+    assert result.value is None

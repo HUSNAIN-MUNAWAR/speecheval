@@ -1,5 +1,5 @@
 SHELL := /bin/bash
-.PHONY: bootstrap api web worker test lint format demo seed animation db-migrate db-reset docker-up docker-down logs
+.PHONY: bootstrap api web worker test lint format demo seed animation real-runtime db-migrate db-reset docker-up docker-down logs
 bootstrap:
 	python -m venv .venv
 	. .venv/bin/activate && pip install -e "backend[dev]"
@@ -25,6 +25,8 @@ demo: seed
 	@echo "Demo seed completed. Start make api and make web."
 animation:
 	python scripts/generate_speecheval_animation.py
+real-runtime:
+	python scripts/generate_real_runtime_video.py
 db-migrate:
 	cd backend && alembic upgrade head
 db-reset:

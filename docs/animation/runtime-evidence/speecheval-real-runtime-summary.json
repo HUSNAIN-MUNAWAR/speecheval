@@ -1,0 +1,199 @@
+{
+  "claim_boundary": {
+    "not_claimed": [
+      "This is an installed OS desktop voice, not a repository-trained neural checkpoint.",
+      "WER/CER are UNAVAILABLE because no live ASR or authorized transcript was supplied.",
+      "Pitch remains an estimated autocorrelation proxy; it is not naturalness or speaker quality."
+    ],
+    "real": [
+      "Windows System.Speech generated the preserved WAV artifacts.",
+      "SpeechEval's real executor decoded those WAVs and persisted metric rows/events.",
+      "Audio, duration, silence, clipping, loudness, pitch proxy, speech rate, normalization, and performance are measured from the captured run."
+    ]
+  },
+  "evidence_kind": "real_local_runtime",
+  "generated_at_note": "Runtime timestamp is in the worker manifest; hashes below are the reproducibility boundary.",
+  "runtime": {
+    "aggregate_metrics": {
+      "audio_validation": {
+        "mean": 1.0,
+        "sample_count": 2
+      },
+      "cer": {
+        "mean": null,
+        "sample_count": 0
+      },
+      "clipping": {
+        "mean": 0.0,
+        "sample_count": 2
+      },
+      "duration": {
+        "mean": 3.1313832199546487,
+        "sample_count": 2
+      },
+      "loudness": {
+        "mean": -19.050760143526457,
+        "sample_count": 2
+      },
+      "performance": {
+        "mean": 813.0,
+        "sample_count": 2
+      },
+      "pitch_prosody": {
+        "mean": null,
+        "sample_count": 0
+      },
+      "silence_ratio": {
+        "mean": 0.30854950675922543,
+        "sample_count": 2
+      },
+      "speech_rate": {
+        "mean": 1.761051005022135,
+        "sample_count": 2
+      },
+      "text_normalization": {
+        "mean": 5.5,
+        "sample_count": 2
+      },
+      "wer": {
+        "mean": null,
+        "sample_count": 0
+      }
+    },
+    "events": [
+      {
+        "event_type": "run.queued",
+        "sequence": 1,
+        "stage": "QUEUED"
+      },
+      {
+        "event_type": "worker.claimed",
+        "sequence": 2,
+        "stage": "PREPARING"
+      },
+      {
+        "event_type": "sample.completed",
+        "sequence": 3,
+        "stage": "RUNNING"
+      },
+      {
+        "event_type": "sample.completed",
+        "sequence": 4,
+        "stage": "RUNNING"
+      },
+      {
+        "event_type": "run.aggregating",
+        "sequence": 5,
+        "stage": "AGGREGATING"
+      },
+      {
+        "event_type": "run.completed",
+        "sequence": 6,
+        "stage": "COMPLETED"
+      }
+    ],
+    "job_status": "SUCCEEDED",
+    "metric_statuses": {
+      "audio_validation": [
+        "SUCCESS",
+        "SUCCESS"
+      ],
+      "cer": [
+        "UNAVAILABLE",
+        "UNAVAILABLE"
+      ],
+      "clipping": [
+        "SUCCESS",
+        "SUCCESS"
+      ],
+      "duration": [
+        "SUCCESS",
+        "SUCCESS"
+      ],
+      "loudness": [
+        "SUCCESS",
+        "SUCCESS"
+      ],
+      "performance": [
+        "SUCCESS",
+        "SUCCESS"
+      ],
+      "pitch_prosody": [
+        "SKIPPED",
+        "SKIPPED"
+      ],
+      "silence_ratio": [
+        "SUCCESS",
+        "SUCCESS"
+      ],
+      "speech_rate": [
+        "SUCCESS",
+        "SUCCESS"
+      ],
+      "text_normalization": [
+        "SUCCESS",
+        "SUCCESS"
+      ],
+      "wer": [
+        "UNAVAILABLE",
+        "UNAVAILABLE"
+      ]
+    },
+    "processed_items": 2,
+    "run_id": "511419f7-9917-4ee0-af3d-50c289dd47dc",
+    "selected_metrics": [
+      "audio_validation",
+      "duration",
+      "silence_ratio",
+      "clipping",
+      "loudness",
+      "pitch_prosody",
+      "speech_rate",
+      "text_normalization",
+      "wer",
+      "cer",
+      "performance"
+    ],
+    "status": "COMPLETED",
+    "total_items": 2,
+    "unavailable_metrics": [
+      "cer",
+      "wer"
+    ]
+  },
+  "schema_version": "1.0",
+  "source": {
+    "adapter": "system-sapi",
+    "audio": [
+      {
+        "audio_sha256": "sha256:1111096a19905abf4512655b5b7c9e4069d8231a04ef1dca2dfdc1604690f310",
+        "bytes": 141336,
+        "channels": 1,
+        "duration_seconds": 3.203855,
+        "frames": 70645,
+        "sample_key": "sapi_001",
+        "sample_rate": 22050,
+        "sample_width_bytes": 2,
+        "text": "Speech evaluation should be reproducible.",
+        "voice": "Microsoft Zira Desktop"
+      },
+      {
+        "audio_sha256": "sha256:cf58c649c77f4021f9abd7dff51c914613c10e64d14a4cbe0ec180b62ee15fd9",
+        "bytes": 134944,
+        "channels": 1,
+        "duration_seconds": 3.058912,
+        "frames": 67449,
+        "sample_key": "sapi_002",
+        "sample_rate": 22050,
+        "sample_width_bytes": 2,
+        "text": "Real local audio should remain traceable.",
+        "voice": "Microsoft Zira Desktop"
+      }
+    ],
+    "engine": "System.Speech.Synthesis.SpeechSynthesizer",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.10",
+    "sample_count": 2,
+    "voice": "Microsoft Zira Desktop"
+  }
+}

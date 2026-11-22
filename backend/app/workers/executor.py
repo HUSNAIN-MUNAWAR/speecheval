@@ -107,7 +107,12 @@ def execute_evaluation_job(job_id:UUID,worker_key:str,*,session_factory:sessionm
                             result_rows=[MetricResult(metric_id,plugin.version,MetricStatus.UNAVAILABLE,None,None,warnings=[reason or "Unavailable."])]
                         else:
                             metric_start=time.perf_counter()
-                            try: result_rows=plugin.evaluate(evaluation_item,context)
+                            metric_item = evaluation_item
+                            if metric_id == "performance":
+                                metric_metadata = dict(evaluation_item.metadata)
+                                metric_metadata["worker_metric_elapsed_ms"] = int((time.perf_counter() - started) * 1000)
+                                metric_item = EvaluationItem(evaluation_item.sample_key, evaluation_item.expected_text, evaluation_item.language, evaluation_item.audio_ref, evaluation_item.reference_audio_ref, metric_metadata)
+                            try: result_rows=plugin.evaluate(metric_item,context)
                             except Exception as exc:
                                 from app.metrics.base import MetricResult
                                 result_rows=[MetricResult(metric_id,plugin.version,MetricStatus.FAILED,None,None,error_message=str(exc))]

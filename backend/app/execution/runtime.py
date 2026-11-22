@@ -23,13 +23,17 @@ def stable_hash(payload: object) -> str:
 
 def frozen_manifest(run: EvaluationRun) -> dict[str, object]:
     dataset=run.dataset_version; model_version=run.model_version; model=model_version.model
+    configuration = model_version.configuration_json or {}
+    adapter_id = str(configuration.get("adapter", "artifact-only"))
+    adapter_version = str(configuration.get("adapter_version", "1.0.0"))
+    adapter_limitations = configuration.get("adapter_limitations")
     return {
         "speecheval_manifest_version":"2.0",
         "run_id":str(run.id),
         "project":{"id":str(run.project_id),"name":run.project.name},
         "dataset":{"id":str(dataset.dataset_id),"version":dataset.version,"content_hash":dataset.manifest_hash,"item_count":dataset.item_count},
         "model":{"id":str(model.id),"name":model.name,"version":model_version.version,"git_sha":model_version.git_sha,"image_digest":model_version.docker_image_tag},
-        "adapter":{"id":"artifact-only","version":"1.0.0"},
+        "adapter":{"id":adapter_id,"version":adapter_version,**({"limitations":adapter_limitations} if adapter_limitations else {})},
         "execution":{"profile":run.execution_profile_id,"python":sys.version.split()[0],"os":platform.platform(),"cpu":platform.processor() or "unknown","timestamp":datetime.now(UTC).isoformat()},
         "metrics":[{"id":metric,"version":"1.0.0","parameters":{}} for metric in run.selected_metrics],
         "source":{"app_version":"0.2.0","timestamp":datetime.now(UTC).isoformat()},

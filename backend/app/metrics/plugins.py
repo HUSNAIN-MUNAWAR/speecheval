@@ -211,7 +211,17 @@ class WerCerPlugin(CpuMetricPlugin):
     def __init__(self, metric_id: str):
         super().__init__(metric_id,"Word error rate" if metric_id=="wer" else "Character error rate","Scores expected text against a deterministic mock/manual transcript adapter.","transcription",MetricDirection.LOWER_IS_BETTER,required_inputs=("expected_text",),limitations="The default transcript adapter is deterministic mock/manual data, not live ASR. It is explicitly marked MOCK.")
     def evaluate(self,item:EvaluationItem,context:EvaluationContext)->list[MetricResult]:
-        transcript=str(item.metadata.get("manual_transcript") or item.metadata.get("mock_transcript") or item.expected_text)
+        transcript_value = item.metadata.get("manual_transcript") or item.metadata.get("mock_transcript")
+        if not transcript_value:
+            return [_result(
+                self,
+                None,
+                "ratio",
+                status=MetricStatus.UNAVAILABLE,
+                warnings=["No ASR, manual transcript, or mock transcript was provided."],
+                metadata={"adapter": "none", "requires": "live_asr_or_authorized_transcript"},
+            )]
+        transcript=str(transcript_value)
         ref=normalize_text(item.expected_text,item.language); hyp=normalize_text(transcript,item.language)
         reference=list(ref.normalized.replace(" ","")) if self.id=="cer" else ref.tokens
         hypothesis=list(hyp.normalized.replace(" ","")) if self.id=="cer" else hyp.tokens

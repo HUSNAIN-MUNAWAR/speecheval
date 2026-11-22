@@ -1,0 +1,13 @@
+{
+  "audio_sample_rates": {
+    "sapi_001": 22050,
+    "sapi_002": 22050
+  },
+  "audio_sha256": {
+    "sapi_001": "sha256:1111096a19905abf4512655b5b7c9e4069d8231a04ef1dca2dfdc1604690f310",
+    "sapi_002": "sha256:cf58c649c77f4021f9abd7dff51c914613c10e64d14a4cbe0ec180b62ee15fd9"
+  },
+  "note": "Reruns must be compared by preserved audio and metric hashes; worker timing and manifest timestamps are environment-dependent.",
+  "source_text_sha256": "9b39f1a41a3e378896941384e66adc122eb7dcd6d5cfeae4fc50eb762656b66c",
+  "source_voice": "Microsoft Zira Desktop"
+}
