@@ -1,0 +1,185 @@
+{
+  "events": [
+    {
+      "detail": "Two authorized, deterministic mono WAV samples are written into the content-addressable artifact store with a committed source manifest.",
+      "id": "fixture",
+      "metric": "2 samples \u00b7 16 kHz PCM16",
+      "short": "Fixture",
+      "status": "ready",
+      "title": "Synthetic PCM samples are staged"
+    },
+    {
+      "detail": "The real worker runs PCM decode, sample rate, channel, duration, checksum, and corruption checks before downstream metrics.",
+      "id": "validate",
+      "metric": "2/2 samples passed",
+      "short": "Validate",
+      "status": "success",
+      "title": "Audio validation checks the signal"
+    },
+    {
+      "detail": "Duration, silence ratio, clipping, loudness, and CPU pitch/prosody metrics are persisted with status and limitations.",
+      "id": "signal",
+      "metric": "1 sample with intentional clipping",
+      "short": "Signal",
+      "status": "measured",
+      "title": "Acoustic metrics inspect the waveform"
+    },
+    {
+      "detail": "Speech rate and normalization are deterministic; WER/CER use the repository's explicit mock/manual transcript adapter, not live ASR.",
+      "id": "text",
+      "metric": "WER mock results 2 \u00b7 CER mock results 2",
+      "short": "Text",
+      "status": "labeled",
+      "title": "Text and transcript metrics stay labeled"
+    },
+    {
+      "detail": "The actual executor persists sample results, aggregate means, lifecycle events, and a frozen v2 manifest artifact.",
+      "id": "aggregate",
+      "metric": "11 metrics \u00b7 6 events",
+      "short": "Aggregate",
+      "status": "COMPLETED",
+      "title": "The worker aggregates per-sample evidence"
+    },
+    {
+      "detail": "The reference artifact preserves dataset, model, profile, metric versions, hashes, and explicit unavailable/mock/estimated states before comparison.",
+      "id": "boundary",
+      "metric": "artifact-backed \u00b7 no invented quality score",
+      "short": "Boundary",
+      "status": "guarded",
+      "title": "Regression claims require comparable evidence"
+    }
+  ],
+  "evidence": {
+    "artifact_storage": "content-addressable local storage",
+    "audio_validation_successes": 2,
+    "manifest_version": "2.0",
+    "mock_wer_results": 2,
+    "samples_with_clipping": 1
+  },
+  "fixture": "speecheval-cpu-signal-regression",
+  "metrics": {
+    "audio_validation": {
+      "environment_dependent": false,
+      "mean": 1.0,
+      "sample_count": 2,
+      "statuses": [
+        "SUCCESS"
+      ],
+      "unit": "boolean"
+    },
+    "cer": {
+      "environment_dependent": false,
+      "mean": 0.014706,
+      "sample_count": 2,
+      "statuses": [
+        "MOCK"
+      ],
+      "unit": "ratio"
+    },
+    "clipping": {
+      "environment_dependent": false,
+      "mean": 0.000493,
+      "sample_count": 2,
+      "statuses": [
+        "SUCCESS"
+      ],
+      "unit": "ratio"
+    },
+    "duration": {
+      "environment_dependent": false,
+      "mean": 0.685,
+      "sample_count": 2,
+      "statuses": [
+        "SUCCESS"
+      ],
+      "unit": "seconds"
+    },
+    "loudness": {
+      "environment_dependent": false,
+      "mean": -11.69082,
+      "sample_count": 2,
+      "statuses": [
+        "ESTIMATED"
+      ],
+      "unit": "LUFS_estimated"
+    },
+    "performance": {
+      "environment_dependent": true,
+      "mean": null,
+      "sample_count": 2,
+      "statuses": [
+        "SUCCESS"
+      ],
+      "unit": "ms"
+    },
+    "pitch_prosody": {
+      "environment_dependent": false,
+      "mean": null,
+      "sample_count": 2,
+      "statuses": [
+        "SKIPPED"
+      ],
+      "unit": "Hz_estimated"
+    },
+    "silence_ratio": {
+      "environment_dependent": false,
+      "mean": 0.234295,
+      "sample_count": 2,
+      "statuses": [
+        "SUCCESS"
+      ],
+      "unit": "ratio"
+    },
+    "speech_rate": {
+      "environment_dependent": false,
+      "mean": 6.72994,
+      "sample_count": 2,
+      "statuses": [
+        "SUCCESS"
+      ],
+      "unit": "words_per_second"
+    },
+    "text_normalization": {
+      "environment_dependent": false,
+      "mean": 4.5,
+      "sample_count": 2,
+      "statuses": [
+        "SUCCESS"
+      ],
+      "unit": "tokens"
+    },
+    "wer": {
+      "environment_dependent": false,
+      "mean": 0.125,
+      "sample_count": 2,
+      "statuses": [
+        "MOCK"
+      ],
+      "unit": "ratio"
+    }
+  },
+  "model": {
+    "adapter": "artifact-only",
+    "claim_boundary": "CPU metric evidence only; mock/manual WER, estimated-or-skipped pitch/loudness fallbacks, and performance telemetry are explicitly labeled.",
+    "execution_profile": "local-cpu-lightweight",
+    "name": "Synthetic TTS Reference",
+    "version": "1.0"
+  },
+  "run": {
+    "event_count": 6,
+    "job_status": "SUCCEEDED",
+    "manifest_artifact_count": 1,
+    "metric_count": 11,
+    "processed_items": 2,
+    "status": "COMPLETED",
+    "total_items": 2
+  },
+  "schema_version": "1.0",
+  "source": {
+    "audio_format": "mono PCM16 WAV at 16 kHz",
+    "path": "demo/animation_fixture.synthetic.json",
+    "sample_count": 2,
+    "sha256": "cd6a3c92d09a212d4747f2fe0d9aa593fb98807d9809de9e40a09d1a66762ce1",
+    "synthetic": true
+  }
+}

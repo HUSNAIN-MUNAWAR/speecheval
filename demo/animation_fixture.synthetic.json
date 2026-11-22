@@ -1,0 +1,11 @@
+{
+  "fixture_id": "speecheval-cpu-signal-regression",
+  "synthetic": true,
+  "model": {"name": "Synthetic TTS Reference", "version": "1.0", "adapter": "artifact-only"},
+  "profile": "local-cpu-lightweight",
+  "samples": [
+    {"sample_key": "clean_001", "text": "Speech evaluation should be reproducible.", "mock_transcript": "Speech evaluation should be reproducible.", "frequency_hz": 180, "tone_seconds": 0.45, "clipped": false},
+    {"sample_key": "drift_002", "text": "Speech evaluation catches regressions.", "mock_transcript": "Speech evaluation catches regression.", "frequency_hz": 230, "tone_seconds": 0.6, "clipped": true}
+  ],
+  "metrics": ["audio_validation", "duration", "silence_ratio", "clipping", "loudness", "pitch_prosody", "speech_rate", "text_normalization", "wer", "cer", "performance"]
+}

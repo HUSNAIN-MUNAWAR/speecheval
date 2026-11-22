@@ -163,6 +163,17 @@ speecheval run inspect <run-id>
 | WER/CER | Mock/manual | Deterministic transcript adapter, visibly labeled until optional ASR is configured |
 | Speaker similarity | Unavailable | Requires optional embedding adapter and reference-audio policy |
 
+## CPU metric animation reference
+
+Regenerate the deterministic two-sample CPU evaluation reel with the real worker executor and metric registry:
+
+```bash
+python scripts/generate_speecheval_animation.py
+# or: make animation
+```
+
+The output is `docs/animation/speecheval_metric_sequence.json` plus the dependency-free `apps/web/public/animation/speecheval-metric-reel.html`. It preserves mock/manual WER/CER, estimated pitch/loudness fallbacks, and performance telemetry as labeled evidence rather than inventing a single quality score.
+
 ## Reproducibility
 
 Every queued run freezes a `speecheval_manifest_version: "2.0"` document containing dataset hash, model version, profile, metric IDs/versions, host information, source timestamp, and artifact hash strategy. A manifest is content-hashed and persisted as an artifact.
