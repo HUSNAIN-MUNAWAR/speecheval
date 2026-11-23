@@ -4,7 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.artifacts.storage import LocalArtifactStorage
-from app.comparison.service import create_comparison
+from app.comparison.service import _metric_values, create_comparison
 from app.listening.service import activate_study, create_study
 from app.models.entities import (
     Baseline,
@@ -82,3 +82,35 @@ def test_compare_api_returns_integrity_and_metric_payload(client, db_session: Se
     assert payload["integrity_status"] == "STRICTLY_COMPARABLE"
     assert payload["verdict"] == "INSUFFICIENT_DATA"
     assert payload["metric_results"] == []
+
+
+def test_comparison_ignores_null_metric_values(db_session: Session, tmp_path):
+    storage = LocalArtifactStorage(tmp_path / "artifacts")
+    run = runtime_run(db_session, storage)
+    item = run.dataset_version.items[0]
+    case = EvaluationCase(
+        run_id=run.id,
+        dataset_item_id=item.id,
+        sample_key=item.item_key,
+        language=item.language,
+        expected_text=item.expected_text,
+        status="COMPLETED",
+    )
+    db_session.add(case)
+    db_session.flush()
+    db_session.add(
+        SampleMetricResult(
+            evaluation_case_id=case.id,
+            metric_id="wer",
+            metric_version="1.0.0",
+            status="UNAVAILABLE",
+            value=None,
+            unit="ratio",
+            warnings=["Metric unavailable for this sample"],
+            parameters_json={},
+            metadata_json={},
+        )
+    )
+    db_session.commit()
+
+    assert _metric_values(db_session, run.id, "wer") == {}

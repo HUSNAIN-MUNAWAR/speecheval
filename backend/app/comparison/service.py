@@ -20,7 +20,14 @@ def _metric_values(db:Session,run_id,metric_id:str,language:str|None=None,tag:st
            .where(EvaluationCase.run_id==run_id,SampleMetricResult.metric_id==metric_id,SampleMetricResult.value.is_not(None)))
     if language: query=query.where(EvaluationCase.language==language)
     rows=db.execute(query).all()
-    return {str(key):float(value) for key,value in rows}
+    values: dict[str, float] = {}
+    for key, value in rows:
+        # Keep the runtime guard alongside the SQL predicate. SQLAlchemy's
+        # result typing still exposes nullable metric values to mypy.
+        if value is None:
+            continue
+        values[str(key)] = float(value)
+    return values
 
 
 def create_comparison(db:Session,candidate:EvaluationRun,baseline:EvaluationRun,*,language_filter:str|None=None,tag_filter:str|None=None)->Comparison:
