@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import hashlib
 import mimetypes
+import os
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
@@ -29,7 +31,7 @@ class LocalArtifactStorage:
 
     def resolve(self, storage_key: str) -> Path:
         key = PurePosixPath(storage_key)
-        if key.is_absolute() or ".." in key.parts:
+        if key.is_absolute() or not key.parts or key.parts == (".",) or ".." in key.parts:
             raise ArtifactPathError("Artifact storage key must be a safe relative path.")
         path = (self.root / Path(*key.parts)).resolve()
         if self.root != path and self.root not in path.parents:
@@ -43,7 +45,18 @@ class LocalArtifactStorage:
     def write_bytes(self, storage_key: str, content: bytes, content_type: str | None = None) -> StoredArtifact:
         path = self.resolve(storage_key)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(content)
+        temporary: Path | None = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="wb", dir=path.parent, delete=False) as stream:
+                temporary = Path(stream.name)
+                os.chmod(temporary, 0o600)
+                stream.write(content)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temporary, path)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
         return StoredArtifact(
             storage_key=storage_key,
             content_hash=self.fingerprint(content),
