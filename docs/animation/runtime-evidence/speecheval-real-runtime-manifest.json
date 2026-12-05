@@ -10,7 +10,7 @@
   },
   "dataset": {
     "content_hash": "sha256:c3297748295e2e352e229253e1f01dcef0648c25936141dd1108b8d42bfd461a",
-    "id": "7247cd15-b724-4072-84cf-faf980436196",
+    "id": "9b6728e9-604b-418f-8882-7a7b41a04b54",
     "item_count": 2,
     "version": "system-sapi-1"
   },
@@ -19,7 +19,7 @@
     "os": "Windows-11-10.0.22631-SP0",
     "profile": "local-cpu-lightweight",
     "python": "3.12.10",
-    "timestamp": "2026-11-22T17:16:57.996806+00:00"
+    "timestamp": "2026-12-05T22:10:04.784728+00:00"
   },
   "metrics": [
     {
@@ -80,19 +80,19 @@
   ],
   "model": {
     "git_sha": "not-applicable-system-component",
-    "id": "31a326e4-6638-4393-84b0-30a12f93165f",
+    "id": "122cd614-9af7-430d-b995-19e13079b8ed",
     "image_digest": "not-containerized",
     "name": "Microsoft Zira Desktop",
     "version": "installed-local-voice"
   },
   "project": {
-    "id": "89c97dd2-7684-4247-aaa4-8cbd54af5bc2",
+    "id": "9869b3ee-f202-42c6-bbf3-110481a7d2dd",
     "name": "System Speech Evaluation"
   },
-  "run_id": "511419f7-9917-4ee0-af3d-50c289dd47dc",
+  "run_id": "f117846e-a8cf-44af-9aa8-409aedc0e6b5",
   "source": {
     "app_version": "0.2.0",
-    "timestamp": "2026-11-22T17:16:57.996806+00:00"
+    "timestamp": "2026-12-05T22:10:04.784728+00:00"
   },
   "speecheval_manifest_version": "2.0"
 }
