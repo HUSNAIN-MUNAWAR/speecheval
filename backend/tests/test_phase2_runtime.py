@@ -59,7 +59,13 @@ def test_cpu_runtime_persists_signal_metrics_events_and_artifact(db_session:Sess
     db_session.expire_all();completed=db_session.get(EvaluationRun,run.id)
     assert completed and completed.status==RunStatus.COMPLETED and completed.manifest_hash
     assert db_session.scalar(select(func.count()).select_from(EvaluationCase).where(EvaluationCase.run_id==run.id))==1
-    assert db_session.scalar(select(func.count()).select_from(SampleMetricResult).join(EvaluationCase).where(EvaluationCase.run_id==run.id))>=11
+    metric_count = db_session.scalar(
+        select(func.count())
+        .select_from(SampleMetricResult)
+        .join(EvaluationCase)
+        .where(EvaluationCase.run_id == run.id)
+    )
+    assert metric_count is not None and metric_count >= 11
     loudness = db_session.scalar(
         select(SampleMetricResult)
         .join(EvaluationCase)
