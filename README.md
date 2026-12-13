@@ -29,6 +29,8 @@ TTS quality is multi-dimensional. A model can improve transcript accuracy while 
 
 The screenshots below come from the seeded demo workspace plus a real inline fixture run executed locally for this repository.
 
+The latest bounded frontend audit is recorded in [`docs/ui-audit-2026-12-14.md`](docs/ui-audit-2026-12-14.md). It intentionally does not assign a UI score until the current web dependency tree can be rendered and inspected in a browser.
+
 ![SpeechEval overview dashboard](docs/assets/screenshots/overview.png)
 
 | Evaluation runs | Run Control Center |
