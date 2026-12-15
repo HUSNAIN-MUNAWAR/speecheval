@@ -96,12 +96,12 @@
     },
     "loudness": {
       "environment_dependent": false,
-      "mean": -11.69082,
+      "mean": -12.044549,
       "sample_count": 2,
       "statuses": [
-        "ESTIMATED"
+        "SUCCESS"
       ],
-      "unit": "LUFS_estimated"
+      "unit": "LUFS"
     },
     "performance": {
       "environment_dependent": true,
@@ -179,7 +179,7 @@
     "audio_format": "mono PCM16 WAV at 16 kHz",
     "path": "demo/animation_fixture.synthetic.json",
     "sample_count": 2,
-    "sha256": "cd6a3c92d09a212d4747f2fe0d9aa593fb98807d9809de9e40a09d1a66762ce1",
+    "sha256": "1a1366df6ef44a5df696e45215f0d818e0996bcf6eac99e4b42f3ccf0369fc90",
     "synthetic": true
   }
 }

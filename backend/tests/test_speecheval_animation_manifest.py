@@ -32,3 +32,5 @@ def test_speecheval_animation_exercises_cpu_executor() -> None:
     assert manifest["metrics"]["pitch_prosody"]["statuses"] in (["ESTIMATED"], ["SKIPPED"])
     assert len(manifest["events"]) == 6
     assert "not live asr" in reel.lower()
+    assert "const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches" in reel
+    assert "setPlaybackState(!reduceMotion)" in reel

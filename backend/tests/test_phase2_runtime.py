@@ -58,6 +58,8 @@ def test_cpu_runtime_persists_signal_metrics_events_and_artifact(db_session:Sess
     assert execute_evaluation_job(job.id,'test-worker',session_factory=factory,storage=storage)==JobStatus.SUCCEEDED
     db_session.expire_all();completed=db_session.get(EvaluationRun,run.id)
     assert completed and completed.status==RunStatus.COMPLETED and completed.manifest_hash
+    assert completed.aggregate_metrics["wer"]["status"] == "MOCK"
+    assert completed.aggregate_metrics["wer"]["sample_count"] == 1
     assert db_session.scalar(select(func.count()).select_from(EvaluationCase).where(EvaluationCase.run_id==run.id))==1
     metric_count = db_session.scalar(
         select(func.count())

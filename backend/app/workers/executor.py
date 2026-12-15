@@ -59,8 +59,10 @@ def _aggregate(db:Session,run:EvaluationRun)->None:
     summary:dict[str,dict[str,float|int|str|None]]={}
     for metric_id, values in grouped.items():
         ordered=sorted(values); p95=ordered[min(len(ordered)-1,max(0,math.ceil(len(ordered)*.95)-1))]
-        record=RunAggregateMetric(run_id=run.id,metric_id=metric_id,metric_version="1.0.0",status=MetricResultStatus.SUCCESS,sample_count=len(values),excluded_sample_count=len(statuses.get(metric_id,[]))-len(values),mean=statistics.fmean(values),median=statistics.median(values),p95=p95,details_json={})
-        db.add(record);summary[metric_id]={"mean":record.mean,"median":record.median,"p95":record.p95,"sample_count":record.sample_count}
+        source_statuses={status for status in statuses[metric_id] if status in {MetricResultStatus.SUCCESS,MetricResultStatus.MOCK,MetricResultStatus.ESTIMATED}}
+        aggregate_status=(MetricResultStatus.ESTIMATED if MetricResultStatus.ESTIMATED in source_statuses else MetricResultStatus.MOCK if MetricResultStatus.MOCK in source_statuses else MetricResultStatus.SUCCESS)
+        record=RunAggregateMetric(run_id=run.id,metric_id=metric_id,metric_version="1.0.0",status=aggregate_status,sample_count=len(values),excluded_sample_count=len(statuses.get(metric_id,[]))-len(values),mean=statistics.fmean(values),median=statistics.median(values),p95=p95,details_json={"source_statuses":sorted(status.value for status in source_statuses)})
+        db.add(record);summary[metric_id]={"mean":record.mean,"median":record.median,"p95":record.p95,"sample_count":record.sample_count,"status":record.status.value}
     for metric_id, metric_statuses in statuses.items():
         if metric_id not in summary:
             summary[metric_id]={"status":metric_statuses[0].value,"sample_count":0}
