@@ -95,6 +95,7 @@ class SilenceRatioPlugin(CpuMetricPlugin):
         signal = _audio(item, context)
         frame = max(1, int(signal.sample_rate * 0.02)); threshold = float(context.parameters.get("silence_threshold", 0.012))
         frames = [signal.samples[index:index+frame] for index in range(0, len(signal.samples), frame)]
+        frame_durations = [len(chunk) / signal.sample_rate for chunk in frames]
         silent = [rms(chunk) < threshold for chunk in frames]
         ratio = sum(silent)/max(1,len(silent)); leading = 0; trailing = 0
         for value in silent:
@@ -103,16 +104,21 @@ class SilenceRatioPlugin(CpuMetricPlugin):
         for value in reversed(silent):
             if not value: break
             trailing += 1
-        longest = current = 0
+        longest_seconds = current_seconds = 0.0
         segments: list[dict[str,float]]=[]; begin: int|None=None
         for idx, value in enumerate(silent + [False]):
             if value:
                 if begin is None: begin=idx
-                current+=1; longest=max(longest,current)
+                current_seconds += frame_durations[idx]
             elif begin is not None:
-                segments.append({"start_seconds":begin*frame/signal.sample_rate,"end_seconds":idx*frame/signal.sample_rate})
-                begin=None;current=0
-        return [_result(self, ratio, "ratio", metadata={"leading_silence_seconds":leading*frame/signal.sample_rate,"trailing_silence_seconds":trailing*frame/signal.sample_rate,"longest_silence_seconds":longest*frame/signal.sample_rate,"voiced_frame_ratio":1-ratio,"silence_segments":segments,"threshold":threshold})]
+                start_seconds = sum(frame_durations[:begin])
+                end_seconds = start_seconds + current_seconds
+                segments.append({"start_seconds":start_seconds,"end_seconds":end_seconds})
+                longest_seconds=max(longest_seconds, current_seconds)
+                begin=None;current_seconds=0.0
+        leading_seconds = sum(frame_durations[:leading])
+        trailing_seconds = sum(frame_durations[len(frames)-trailing:]) if trailing else 0.0
+        return [_result(self, ratio, "ratio", metadata={"leading_silence_seconds":leading_seconds,"trailing_silence_seconds":trailing_seconds,"longest_silence_seconds":longest_seconds,"voiced_frame_ratio":1-ratio,"silence_segments":segments,"threshold":threshold})]
 
 
 class ClippingPlugin(CpuMetricPlugin):
