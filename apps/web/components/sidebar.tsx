@@ -17,6 +17,7 @@ import {
   Sparkles,
   Waves,
 } from "lucide-react";
+import { sidebarToggleLabel } from "@/components/sidebar-toggle";
 const links = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
   { href: "/projects", label: "Projects", icon: FlaskConical },
@@ -37,6 +38,7 @@ export function Sidebar({
   onCompactChange: (v: boolean) => void;
 }) {
   const path = usePathname();
+  const toggleLabel = sidebarToggleLabel(compact);
   return (
     <aside
       className={`sticky top-0 hidden h-screen border-r border-line/80 bg-surface/70 p-3 backdrop-blur lg:flex lg:flex-col ${compact ? "w-[76px]" : "w-[264px]"}`}
@@ -109,10 +111,12 @@ export function Sidebar({
         <button
           type="button"
           onClick={() => onCompactChange(!compact)}
+          aria-label={toggleLabel}
+          title={toggleLabel}
           className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted transition hover:bg-white/[.04] hover:text-ink"
         >
           {compact ? <ChevronRight size={17} /> : <ChevronLeft size={17} />}
-          <span className={compact ? "sr-only" : ""}>Collapse sidebar</span>
+          <span className={compact ? "sr-only" : ""}>{toggleLabel}</span>
         </button>
       </div>
     </aside>
